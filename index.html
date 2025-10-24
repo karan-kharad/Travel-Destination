@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust - Discover Amazing Destinations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-hover {
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-hover:hover {
+            transform: scale(1.05);
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body class="smooth-scroll">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-bold text-blue-600">Wanderlust</h1>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home"
+                            class="text-gray-900 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#destinations"
+                            class="text-gray-900 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Destinations</a>
+                        <a href="#gallery"
+                            class="text-gray-900 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Gallery</a>
+                        <a href="#weather"
+                            class="text-gray-900 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Weather</a>
+                        <a href="#contact"
+                            class="text-gray-900 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button"
+                        class="text-gray-900 hover:text-blue-600 focus:outline-none focus:text-blue-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="mobile-menu md:hidden fixed top-16 right-0 w-64 h-full bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-blue-600">Home</a>
+                <a href="#destinations"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-blue-600">Destinations</a>
+                <a href="#gallery"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-blue-600">Gallery</a>
+                <a href="#weather"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-blue-600">Weather</a>
+                <a href="#contact"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-blue-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center text-white">
+        <div class="text-center px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">Wanderlust</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Discover the world's most beautiful destinations and
+                create unforgettable memories</p>
+            <button
+                class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-full text-lg transition-colors transform hover:scale-105">
+                Explore Destinations
+            </button>
+        </div>
+    </section>
+
+    <!-- Popular Destinations Section -->
+    <section id="destinations" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Popular Destinations</h2>
+                <p class="text-xl text-gray-600">Explore our handpicked selection of amazing places</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Destination Card 1 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Santorini" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Santorini, Greece</h3>
+                        <p class="text-gray-600 mb-4">Experience the stunning sunsets and white-washed buildings of this
+                            iconic Greek island.</p>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Destination Card 2 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Paris" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Paris, France</h3>
+                        <p class="text-gray-600 mb-4">The City of Light offers romance, culture, and world-class cuisine
+                            at every turn.</p>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Destination Card 3 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Bali" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Bali, Indonesia</h3>
+                        <p class="text-gray-600 mb-4">Tropical paradise with lush landscapes, ancient temples, and
+                            pristine beaches.</p>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Destination Card 4 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Tokyo" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Tokyo, Japan</h3>
+                        <p class="text-gray-600 mb-4">A perfect blend of ancient traditions and cutting-edge technology
+                            in one vibrant city.</p>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Destination Card 5 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="New York" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">New York, USA</h3>
+                        <p class="text-gray-600 mb-4">The city that never sleeps offers endless entertainment, culture,
+                            and iconic landmarks.</p>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Destination Card 6 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Dubai" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Dubai, UAE</h3>
+                        <p class="text-gray-600 mb-4">Modern marvels meet ancient traditions in this luxurious desert
+                            metropolis.</p>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Travel Gallery</h2>
+                <p class="text-xl text-gray-600">Beautiful moments from around the world</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="gallery-hover overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image 1" class="w-full h-64 object-cover">
+                </div>
+                <div class="gallery-hover overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image 2" class="w-full h-64 object-cover">
+                </div>
+                <div class="gallery-hover overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image 3" class="w-full h-64 object-cover">
+                </div>
+                <div class="gallery-hover overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image 4" class="w-full h-64 object-cover">
+                </div>
+                <div class="gallery-hover overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image 5" class="w-full h-64 object-cover">
+                </div>
+                <div class="gallery-hover overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image 6" class="w-full h-64 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather Widget Section -->
+    <section id="weather" class="py-20 bg-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Travel Tips & Weather</h2>
+                <p class="text-xl text-gray-600">Stay informed about your destination</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Weather Widget -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Current Weather</h3>
+                    <div id="weather-widget" class="text-center">
+                        <div class="text-4xl mb-4">🌤️</div>
+                        <div class="text-2xl font-bold text-blue-600 mb-2">22°C</div>
+                        <div class="text-gray-600">Partly Cloudy</div>
+                        <div class="text-sm text-gray-500 mt-2">Perfect for outdoor activities</div>
+                    </div>
+                </div>
+
+                <!-- Travel Tips -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Travel Tips</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700">Pack light and bring versatile clothing</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700">Keep digital copies of important documents</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700">Research local customs and traditions</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Best Time to Visit -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Best Time to Visit</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Spring:</span>
+                            <span class="font-semibold text-green-600">March - May</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Summer:</span>
+                            <span class="font-semibold text-blue-600">June - August</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Fall:</span>
+                            <span class="font-semibold text-orange-600">September - November</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Winter:</span>
+                            <span class="font-semibold text-gray-600">December - February</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Get In Touch</h2>
+                <p class="text-xl text-gray-300">Ready to plan your next adventure? Contact us today!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div>
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                            <input type="text" id="name" name="name"
+                                class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500"
+                                required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                            <input type="email" id="email" name="email"
+                                class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500"
+                                required>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5"
+                                class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500"
+                                required></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-blue-500 text-xl mr-4"></i>
+                                <span>123 Travel Street, Adventure City, AC 12345</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-blue-500 text-xl mr-4"></i>
+                                <span>+1 (555) 123-4567</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-blue-500 text-xl mr-4"></i>
+                                <span>info@wanderlust.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media Links -->
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Follow Us</h3>
+                        <div class="flex space-x-4">
+                            <a href="#"
+                                class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full transition-colors">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#"
+                                class="bg-blue-400 hover:bg-blue-500 text-white p-3 rounded-full transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#"
+                                class="bg-pink-600 hover:bg-pink-700 text-white p-3 rounded-full transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#"
+                                class="bg-blue-800 hover:bg-blue-900 text-white p-3 rounded-full transition-colors">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-gray-400">&copy; 2024 Wanderlust. All rights reserved. | Made with ❤️ for travelers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Weather widget animation
+        function updateWeather() {
+            const weatherWidget = document.getElementById('weather-widget');
+            const weatherData = [
+                { icon: '☀️', temp: '28°C', condition: 'Sunny', tip: 'Perfect beach weather!' },
+                { icon: '⛅', temp: '22°C', condition: 'Partly Cloudy', tip: 'Great for sightseeing' },
+                { icon: '🌧️', temp: '18°C', condition: 'Light Rain', tip: 'Perfect for indoor activities' },
+                { icon: '❄️', temp: '5°C', condition: 'Snow', tip: 'Bundle up and enjoy!' }
+            ];
+
+            let currentIndex = 0;
+
+            setInterval(() => {
+                const weather = weatherData[currentIndex];
+                weatherWidget.innerHTML = `
+                    <div class="text-4xl mb-4">${weather.icon}</div>
+                    <div class="text-2xl font-bold text-blue-600 mb-2">${weather.temp}</div>
+                    <div class="text-gray-600">${weather.condition}</div>
+                    <div class="text-sm text-gray-500 mt-2">${weather.tip}</div>
+                `;
+                currentIndex = (currentIndex + 1) % weatherData.length;
+            }, 3000);
+        }
+
+        // Initialize weather widget
+        updateWeather();
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Thank you for your message! We\'ll get back to you soon.');
+            this.reset();
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-opacity-95');
+            } else {
+                nav.classList.remove('bg-opacity-95');
+            }
+        });
+    </script>
+</body>
+
+</html>
